@@ -16,6 +16,8 @@ No script do bucket, ajuste `bucket_uri` e `credential_name` para seu ambiente. 
 
 O cadastro da projeção requer permissão no catálogo MDSYS. Confira os erros após cada arquivo antes de continuar. Os scripts contêm DDL e COMMIT: use uma sessão sem alterações pendentes. Em banco já instalado, aplique somente os objetos necessários; não repita os cadastros iniciais.
 
+Para atualizar um banco existente na Sprint Final, execute apenas os blocos `CREATE OR REPLACE TRIGGER` de `trg_camada_metadados` e `trg_aud_quarentena` em `geodatalake_ddl.sql`, incluindo a barra final de cada bloco. Depois confira a compilação e teste uma importação de camada poligonal. A trilha de quarentena passa a registrar o responsável, o arquivo e a observação de tratamento.
+
 Confira a compilação:
 
 ```sql
